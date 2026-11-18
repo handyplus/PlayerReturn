@@ -70,7 +70,7 @@ public class SignInClickEvent implements IHandyClickEvent {
         Map<Integer, String> custom = HandyInventoryUtil.getCustomButton(ConfigUtil.SIGN_IN_CONFIG, "custom");
         String command = custom.get(rawSlot);
         if (StrUtil.isNotEmpty(command)) {
-            PlayerSchedulerUtil.syncPerformReplaceCommand(player, command);
+            PlayerSchedulerUtil.performReplaceCommand(player, command);
             return;
         }
         int day = 0;

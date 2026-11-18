@@ -84,7 +84,7 @@ public class TaskClickEvent implements IHandyClickEvent {
         Map<Integer, String> custom = HandyInventoryUtil.getCustomButton(ConfigUtil.TASK_CONFIG, "custom");
         String command = custom.get(rawSlot);
         if (StrUtil.isNotEmpty(command)) {
-            PlayerSchedulerUtil.syncPerformReplaceCommand(player, command);
+            PlayerSchedulerUtil.performReplaceCommand(player, command);
             return;
         }
         // 点击完成

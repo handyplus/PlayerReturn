@@ -43,7 +43,7 @@ public class ShopCommand implements IHandyCommandEvent {
             return;
         }
         Inventory inventory = ShopGui.getInstance().createGui(player);
-        PlayerSchedulerUtil.syncOpenInventory(player, inventory);
+       PlayerSchedulerUtil.openInventory(player, inventory);
     }
 
 }

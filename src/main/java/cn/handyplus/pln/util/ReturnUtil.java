@@ -49,7 +49,7 @@ public class ReturnUtil {
                 continue;
             }
             command = command.replace("${player}", player.getName()).trim();
-            PlayerSchedulerUtil.syncDispatchCommand(command);
+            PlayerSchedulerUtil.dispatchCommand(command);
         }
     }
 

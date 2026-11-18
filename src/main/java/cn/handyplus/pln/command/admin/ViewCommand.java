@@ -53,7 +53,7 @@ public class ViewCommand implements IHandyCommandEvent {
         if (inventory == null) {
             return;
         }
-        PlayerSchedulerUtil.syncOpenInventory(player, inventory);
+       PlayerSchedulerUtil.openInventory(player, inventory);
     }
 
 }

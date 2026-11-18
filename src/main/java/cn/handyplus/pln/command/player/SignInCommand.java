@@ -43,7 +43,7 @@ public class SignInCommand implements IHandyCommandEvent {
             return;
         }
         Inventory inventory = SignInGui.getInstance().createGui(player);
-        PlayerSchedulerUtil.syncOpenInventory(player, inventory);
+        PlayerSchedulerUtil.openInventory(player, inventory);
     }
 
 }

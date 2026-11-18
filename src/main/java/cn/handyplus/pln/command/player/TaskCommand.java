@@ -43,7 +43,7 @@ public class TaskCommand implements IHandyCommandEvent {
             return;
         }
         Inventory inventory = TaskGui.getInstance().createGui(player);
-        PlayerSchedulerUtil.syncOpenInventory(player, inventory);
+        PlayerSchedulerUtil.openInventory(player, inventory);
     }
 
 }

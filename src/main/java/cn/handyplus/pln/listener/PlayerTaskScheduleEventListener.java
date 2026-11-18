@@ -9,8 +9,8 @@ import cn.handyplus.pln.enter.ReturnTaskDemand;
 import cn.handyplus.pln.service.ReturnPlayerTimeService;
 import cn.handyplus.pln.service.ReturnTaskDemandService;
 import cn.handyplus.pln.service.ReturnTaskService;
-import com.handy.playertask.api.PlayerTaskApi;
-import com.handy.playertask.event.PlayerTaskScheduleEvent;
+import cn.handyplus.task.api.PlayerTaskApi;
+import cn.handyplus.task.event.PlayerTaskScheduleEvent;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
@@ -61,7 +61,7 @@ public class PlayerTaskScheduleEventListener implements Listener {
     private void sendTaskDemandScheduleMsg(ReturnTaskDemand taskNpcPlayerDemand, Player player, Integer amount) {
         // 当前进度消息
         int completionAmount = taskNpcPlayerDemand.getCompletionAmount() + amount;
-        PlayerTaskApi.getInstance().sendCurrentProgressMsg(player, taskNpcPlayerDemand.getType(), taskNpcPlayerDemand.getAmount(), completionAmount, taskNpcPlayerDemand.getItemStack());
+        PlayerTaskApi.sendCurrentProgressMsg(player, taskNpcPlayerDemand.getType(), taskNpcPlayerDemand.getAmount(), completionAmount, taskNpcPlayerDemand.getItemStack());
         // 判断是否需要发送其他消息
         if (completionAmount < taskNpcPlayerDemand.getAmount()) {
             return;
@@ -72,7 +72,7 @@ public class PlayerTaskScheduleEventListener implements Listener {
         }
         ReturnTask returnTask = returnTaskOptional.get();
         // 发送任务小目标完成消息
-        PlayerTaskApi.getInstance().sendTaskManagerMsg(player, returnTask.getTaskName());
+        PlayerTaskApi.sendTaskManagerMsg(player, returnTask.getTaskName());
         // 任务总进度消息提醒
         Boolean rst = ReturnTaskDemandService.getInstance().findCountByReturnTaskId(taskNpcPlayerDemand.getReturnTaskId());
         if (rst) {
@@ -81,7 +81,7 @@ public class PlayerTaskScheduleEventListener implements Listener {
         // 设置任务目标完成
         ReturnTaskService.getInstance().updateDemandSuccess(taskNpcPlayerDemand.getReturnTaskId(), true);
         // 发送任务完成提醒
-        PlayerTaskApi.getInstance().sendTaskFinishMsg(player, returnTask.getTaskName());
+        PlayerTaskApi.sendTaskFinishMsg(player, returnTask.getTaskName());
     }
 
 }

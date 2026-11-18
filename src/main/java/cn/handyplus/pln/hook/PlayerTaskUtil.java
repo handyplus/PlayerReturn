@@ -8,9 +8,9 @@ import cn.handyplus.pln.enter.ReturnTaskDemand;
 import cn.handyplus.pln.service.ReturnTaskDemandService;
 import cn.handyplus.pln.service.ReturnTaskService;
 import cn.handyplus.pln.util.ConfigUtil;
-import com.handy.playertask.api.PlayerTaskApi;
-import com.handy.playertask.entity.TaskDemand;
-import com.handy.playertask.entity.TaskList;
+import cn.handyplus.task.api.PlayerTaskApi;
+import cn.handyplus.task.entity.TaskDemand;
+import cn.handyplus.task.entity.TaskList;
 
 import java.util.List;
 
@@ -48,7 +48,7 @@ public class PlayerTaskUtil {
             if (taskId == 0) {
                 continue;
             }
-            TaskList taskList = PlayerTaskApi.getInstance().findDetailByTaskId(taskId);
+            TaskList taskList = PlayerTaskApi.findDetailByTaskId(taskId);
             if (taskList == null || CollUtil.isEmpty(taskList.getTaskDemands())) {
                 continue;
             }
