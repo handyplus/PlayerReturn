@@ -97,8 +97,9 @@ public class PlayerReturnApi {
         if (returnPlayerInfo == null) {
             return 0;
         }
+        // 不额外加 1，保证新玩家为 0，且判定天数与配置 returnDay 一致
         long time = DateUtil.between(returnPlayerInfo.getLastQuitTime(), returnPlayerInfo.getLastJoinTime(), unit);
-        return Math.toIntExact(time + 1);
+        return Math.toIntExact(time);
     }
 
 }
