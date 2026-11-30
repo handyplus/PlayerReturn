@@ -86,7 +86,7 @@ public class ShopGui {
         Player player = handyInventory.getPlayer();
         Map<Integer, Integer> map = handyInventory.getIntMap();
         // 判断是否回归
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             return;
         }
@@ -176,7 +176,7 @@ public class ShopGui {
                 button = ConfigUtil.SHOP_CONFIG.getString("yesButton");
             } else {
                 // 判断玩家购买该商品次数
-                Optional<ReturnShopLog> guildShopLogOpt = ReturnShopLogService.getInstance().findByPlayerName(returnPlayerTime.getId(), returnPlayerTime.getPlayerName(), returnShop.getId());
+                Optional<ReturnShopLog> guildShopLogOpt = ReturnShopLogService.getInstance().findByPlayerUuid(returnPlayerTime.getId(), returnPlayerTime.getPlayerUuid(), returnShop.getId());
                 int num = guildShopLogOpt.isPresent() ? guildShopLogOpt.get().getNumber() : 0;
                 if (number > num) {
                     button = ConfigUtil.SHOP_CONFIG.getString("limitButton", "").replace("${number}", (number - num) + "");

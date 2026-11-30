@@ -6,6 +6,7 @@ import cn.handyplus.pln.enter.ReturnPlayerInfo;
 import java.util.Date;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * 玩家信息
@@ -31,7 +32,7 @@ public class ReturnPlayerInfoService {
      * @param returnPlayer 入参
      */
     public void putIfAbsent(ReturnPlayerInfo returnPlayer) {
-        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = this.findByPlayerName(returnPlayer.getPlayerName());
+        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = this.findByPlayerUuid(returnPlayer.getPlayerUuid());
         if (returnPlayerInfoOptional.isPresent()) {
             return;
         }
@@ -39,40 +40,44 @@ public class ReturnPlayerInfoService {
     }
 
     /**
-     * 根据 playerName 查询
+     * 根据 playerUuid 查询
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @return 成功
      */
-    public Optional<ReturnPlayerInfo> findByPlayerName(String playerName) {
+    public Optional<ReturnPlayerInfo> findByPlayerUuid(UUID playerUuid) {
         Db<ReturnPlayerInfo> use = Db.use(ReturnPlayerInfo.class);
-        use.where().eq(ReturnPlayerInfo::getPlayerName, playerName);
+        use.where().eq(ReturnPlayerInfo::getPlayerUuid, playerUuid);
         return use.execution().selectOne();
     }
 
     /**
-     * 根据 playerName 更改登录时间
+     * 根据 playerUuid 更改登录时间
      *
-     * @param playerName   ID
+     * @param playerUuid   玩家uuid
+     * @param playerName   玩家名
      * @param lastJoinTime 加入时间
      */
-    public void updateLastJoinTimeByPlayerName(String playerName, Date lastJoinTime) {
+    public void updateLastJoinTimeByPlayerUuid(UUID playerUuid, String playerName, Date lastJoinTime) {
         Db<ReturnPlayerInfo> db = Db.use(ReturnPlayerInfo.class);
-        db.update().set(ReturnPlayerInfo::getLastJoinTime, lastJoinTime);
-        db.where().eq(ReturnPlayerInfo::getPlayerName, playerName);
+        db.update().set(ReturnPlayerInfo::getLastJoinTime, lastJoinTime)
+                .set(ReturnPlayerInfo::getPlayerName, playerName);
+        db.where().eq(ReturnPlayerInfo::getPlayerUuid, playerUuid);
         db.execution().update();
     }
 
     /**
-     * 根据 playerName 更改离线时间
+     * 根据 playerUuid 更改离线时间
      *
-     * @param playerName   ID
+     * @param playerUuid   玩家uuid
+     * @param playerName   玩家名
      * @param lastQuitTime 离线时间
      */
-    public void updateLastQuitTimeByPlayerName(String playerName, Date lastQuitTime) {
+    public void updateLastQuitTimeByPlayerUuid(UUID playerUuid, String playerName, Date lastQuitTime) {
         Db<ReturnPlayerInfo> db = Db.use(ReturnPlayerInfo.class);
-        db.update().set(ReturnPlayerInfo::getLastQuitTime, lastQuitTime);
-        db.where().eq(ReturnPlayerInfo::getPlayerName, playerName);
+        db.update().set(ReturnPlayerInfo::getLastQuitTime, lastQuitTime)
+                .set(ReturnPlayerInfo::getPlayerName, playerName);
+        db.where().eq(ReturnPlayerInfo::getPlayerUuid, playerUuid);
         db.execution().update();
     }
 

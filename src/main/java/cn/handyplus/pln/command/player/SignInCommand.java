@@ -38,7 +38,7 @@ public class SignInCommand implements IHandyCommandEvent {
     public void onCommand(CommandSender sender, Command cmd, String label, String[] args) {
         Player player = AssertUtil.notPlayer(sender, BaseUtil.getLangMsg("noPlayerFailureMsg"));
         // 判断是否回归
-        if (!PlayerReturnApi.isReturnPlayer(player.getName())) {
+        if (!PlayerReturnApi.isReturnPlayer(player.getUniqueId())) {
             MessageUtil.sendMessage(player, BaseUtil.getLangMsg("noReturnMsg"));
             return;
         }

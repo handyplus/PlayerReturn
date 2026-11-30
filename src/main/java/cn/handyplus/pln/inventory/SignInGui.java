@@ -73,13 +73,13 @@ public class SignInGui {
     private void setFunctionMenu(HandyInventory handyInventory) {
         Player player = handyInventory.getPlayer();
         // 判断是否回归
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             return;
         }
         ReturnPlayerTime returnPlayerTime = returnPlayerTimeOptional.get();
         int returnDay = PlayerReturnApi.returnDay(returnPlayerTime, ChronoUnit.DAYS);
-        Map<Integer, ReturnPlayerSignIn> signInMap = ReturnPlayerSignInService.getInstance().findMapByPlayerName(returnPlayerTime.getId(), player.getName());
+        Map<Integer, ReturnPlayerSignIn> signInMap = ReturnPlayerSignInService.getInstance().findMapByPlayerUuid(returnPlayerTime.getId(), returnPlayerTime.getPlayerUuid());
         // 1
         HandyInventoryUtil.setButton(ConfigUtil.SIGN_IN_CONFIG, handyInventory, "one", this.replaceMap(signInMap.get(1), returnDay == 1));
         // 2

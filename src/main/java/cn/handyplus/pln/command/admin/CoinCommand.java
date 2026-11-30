@@ -6,8 +6,13 @@ import cn.handyplus.lib.util.BaseUtil;
 import cn.handyplus.lib.util.MessageUtil;
 import cn.handyplus.pln.constants.CommandChildTypeEnum;
 import cn.handyplus.pln.service.ReturnPlayerTimeService;
+import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+
+import java.util.UUID;
 
 /**
  * 回归积分管理
@@ -42,22 +47,39 @@ public class CoinCommand implements IHandyCommandEvent {
             return;
         }
         boolean rst;
+        // 玩家uuid
+        UUID playerUuid = this.getPlayerUuid(args[2]);
         // 操作类型
         switch (CommandChildTypeEnum.getEnum(args[1], "coin")) {
             case COIN_GIVE:
-                rst = ReturnPlayerTimeService.getInstance().give(args[2], amount);
+                rst = ReturnPlayerTimeService.getInstance().give(playerUuid, amount);
                 break;
             case COIN_SET:
-                rst = ReturnPlayerTimeService.getInstance().set(args[2], amount);
+                rst = ReturnPlayerTimeService.getInstance().set(playerUuid, amount);
                 break;
             case COIN_TAKE:
-                rst = ReturnPlayerTimeService.getInstance().take(args[2], amount);
+                rst = ReturnPlayerTimeService.getInstance().take(playerUuid, amount);
                 break;
             default:
                 MessageUtil.sendMessage(sender, BaseUtil.getLangMsg(("typeFailureMsg")));
                 return;
         }
         MessageUtil.sendMessage(sender, BaseUtil.getLangMsg(rst ? "succeedMsg" : "noReturnMsg"));
+    }
+
+    /**
+     * 根据玩家名获取玩家uuid
+     *
+     * @param playerName 玩家名
+     * @return 玩家uuid
+     */
+    private UUID getPlayerUuid(String playerName) {
+        Player player = Bukkit.getPlayerExact(playerName);
+        if (player != null) {
+            return player.getUniqueId();
+        }
+        OfflinePlayer offlinePlayer = Bukkit.getOfflinePlayer(playerName);
+        return offlinePlayer.getUniqueId();
     }
 
 }

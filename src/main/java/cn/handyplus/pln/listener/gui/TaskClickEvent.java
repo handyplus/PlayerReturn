@@ -106,7 +106,7 @@ public class TaskClickEvent implements IHandyClickEvent {
             return;
         }
         // 玩家经济
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             return;
         }

@@ -45,7 +45,7 @@ public class HandyLoginEventListener implements Listener {
         this.setLastJoin(player);
         HandySchedulerUtil.runTaskAsynchronously(() -> {
             // 重设最后登录时间
-            ReturnPlayerInfoService.getInstance().updateLastJoinTimeByPlayerName(player.getName(), new Date());
+            ReturnPlayerInfoService.getInstance().updateLastJoinTimeByPlayerUuid(player.getUniqueId(), player.getName(), new Date());
             // 判断是否回归
             setReturn(player);
         });
@@ -69,7 +69,7 @@ public class HandyLoginEventListener implements Listener {
     private void setLastJoin(Player player) {
         ReturnPlayerInfo returnPlayer = new ReturnPlayerInfo();
         returnPlayer.setPlayerName(player.getName());
-        returnPlayer.setPlayerUuid(player.getUniqueId().toString());
+        returnPlayer.setPlayerUuid(player.getUniqueId());
         returnPlayer.setLastJoinTime(new Date());
         returnPlayer.setLastQuitTime(new Date());
         // 如果有authme，兼容历史数据
@@ -90,13 +90,13 @@ public class HandyLoginEventListener implements Listener {
      */
     private void setReturn(Player player) {
         // 查询是否回归并绑定
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (returnPlayerTimeOptional.isPresent()) {
             // 判断是否超过7天
             ReturnPlayerTime returnPlayerTime = returnPlayerTimeOptional.get();
             int day = PlayerReturnApi.returnDay(returnPlayerTime, ChronoUnit.DAYS);
             if (day > BaseConstants.CONFIG.getInt("endDay", 7)) {
-                ReturnPlayerTimeService.getInstance().updateStatus(player.getName(), false);
+                ReturnPlayerTimeService.getInstance().updateStatus(player.getUniqueId(), false);
                 return;
             }
             // 已经是回归玩家发送回归提醒
@@ -104,7 +104,7 @@ public class HandyLoginEventListener implements Listener {
             return;
         }
         // 判断是否可以成为回归
-        int leaveDay = PlayerReturnApi.leaveDay(player.getName());
+        int leaveDay = PlayerReturnApi.leaveDay(player.getUniqueId());
         if (leaveDay < BaseConstants.CONFIG.getInt("returnDay", 7)) {
             return;
         }

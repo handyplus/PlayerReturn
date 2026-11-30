@@ -2,10 +2,12 @@ package cn.handyplus.pln.enter;
 
 import cn.handyplus.lib.annotation.TableField;
 import cn.handyplus.lib.annotation.TableName;
+import cn.handyplus.lib.db.IndexEnum;
 import lombok.Getter;
 import lombok.Setter;
 
 import java.util.Date;
+import java.util.UUID;
 
 /**
  * 回归玩家签到
@@ -23,11 +25,11 @@ public class ReturnPlayerSignIn {
     @TableField(value = "return_player_time_id", comment = "回归ID")
     private Integer returnPlayerTimeId;
 
-    @TableField(value = "player_name", comment = "玩家名称", notNull = true)
+    @TableField(value = "player_name", comment = "玩家名称")
     private String playerName;
 
-    @TableField(value = "player_uuid", comment = "玩家uuid", notNull = true)
-    private String playerUuid;
+    @TableField(value = "player_uuid", comment = "玩家uuid", notNull = true, indexEnum = IndexEnum.INDEX)
+    private UUID playerUuid;
 
     @TableField(value = "sign_in_time", comment = "本次签到时间")
     private Date signInTime;

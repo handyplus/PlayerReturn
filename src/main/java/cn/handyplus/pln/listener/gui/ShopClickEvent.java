@@ -102,7 +102,7 @@ public class ShopClickEvent implements IHandyClickEvent {
         }
         ReturnShop returnShop = returnShopOptional.get();
         // 玩家经济
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             return;
         }
@@ -114,7 +114,7 @@ public class ShopClickEvent implements IHandyClickEvent {
         }
         // 判断玩家购买该商品次数
         if (returnShop.getNumber() != 0) {
-            Optional<ReturnShopLog> returnShopLogOptional = ReturnShopLogService.getInstance().findByPlayerName(returnPlayerTime.getId(), player.getName(), returnShop.getId());
+            Optional<ReturnShopLog> returnShopLogOptional = ReturnShopLogService.getInstance().findByPlayerUuid(returnPlayerTime.getId(), returnPlayerTime.getPlayerUuid(), returnShop.getId());
             if (returnShopLogOptional.isPresent()) {
                 ReturnShopLog returnShopLog = returnShopLogOptional.get();
                 if (returnShop.getNumber() <= returnShopLog.getNumber()) {
@@ -126,7 +126,7 @@ public class ShopClickEvent implements IHandyClickEvent {
                 ReturnShopLog returnShopLog = new ReturnShopLog();
                 returnShopLog.setReturnPlayerTimeId(returnPlayerTime.getId());
                 returnShopLog.setPlayerName(player.getName());
-                returnShopLog.setPlayerUuid(player.getUniqueId().toString());
+                returnShopLog.setPlayerUuid(player.getUniqueId());
                 returnShopLog.setReturnShopId(returnShop.getId());
                 returnShopLog.setNumber(1);
                 ReturnShopLogService.getInstance().add(returnShopLog);

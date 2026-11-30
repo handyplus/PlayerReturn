@@ -87,7 +87,7 @@ public class TaskGui {
         Map<Integer, Integer> map = handyInventory.getIntMap();
         Player player = handyInventory.getPlayer();
         // 判断是否回归
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             return;
         }

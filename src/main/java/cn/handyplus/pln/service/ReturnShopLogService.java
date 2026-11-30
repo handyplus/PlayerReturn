@@ -5,6 +5,7 @@ import cn.handyplus.pln.enter.ReturnShopLog;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * 回归商店玩家购买记录
@@ -46,18 +47,18 @@ public class ReturnShopLogService {
     }
 
     /**
-     * 根据 玩家名和回归商城物品id 查询
+     * 根据 玩家uuid和回归商城物品id 查询
      *
      * @param returnPlayerTimeId 回归id
-     * @param playerName         玩家名
+     * @param playerUuid         玩家uuid
      * @param returnShopId       回归商城物品id
      * @return GuildPlayer
      */
-    public Optional<ReturnShopLog> findByPlayerName(Integer returnPlayerTimeId, String playerName, Integer returnShopId) {
+    public Optional<ReturnShopLog> findByPlayerUuid(Integer returnPlayerTimeId, UUID playerUuid, Integer returnShopId) {
         Db<ReturnShopLog> use = Db.use(ReturnShopLog.class);
         use.where().eq(ReturnShopLog::getReturnPlayerTimeId, returnPlayerTimeId)
                 .eq(ReturnShopLog::getReturnShopId, returnShopId)
-                .eq(ReturnShopLog::getPlayerName, playerName);
+                .eq(ReturnShopLog::getPlayerUuid, playerUuid);
         return use.execution().selectOne();
     }
 

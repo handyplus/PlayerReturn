@@ -33,7 +33,7 @@ public class PlayerTaskScheduleEventListener implements Listener {
         String content = event.getContent();
         String demandType = event.getDemandType();
         HandySchedulerUtil.runTaskAsynchronously(() -> {
-            Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+            Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
             if (!returnPlayerTimeOptional.isPresent()) {
                 return;
             }

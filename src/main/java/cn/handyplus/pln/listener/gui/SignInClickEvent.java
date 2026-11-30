@@ -108,19 +108,19 @@ public class SignInClickEvent implements IHandyClickEvent {
             return;
         }
         // 判断是否回归玩家
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(player.getName(), true);
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(player.getUniqueId(), true);
         if (!returnPlayerTimeOptional.isPresent()) {
             MessageUtil.sendMessage(player, BaseUtil.getLangMsg("noReturnMsg"));
             return;
         }
         ReturnPlayerTime returnPlayerTime = returnPlayerTimeOptional.get();
-        int returnDay = PlayerReturnApi.returnDay(player.getName());
+        int returnDay = PlayerReturnApi.returnDay(player.getUniqueId());
         if (day != returnDay) {
             MessageUtil.sendMessage(player, ConfigUtil.SIGN_IN_CONFIG.getString("noButton"));
             return;
         }
         // 判断是否签到过
-        Optional<ReturnPlayerSignIn> playerSignInOptional = ReturnPlayerSignInService.getInstance().findByPlayerName(returnPlayerTime.getId(), player.getName(), day);
+        Optional<ReturnPlayerSignIn> playerSignInOptional = ReturnPlayerSignInService.getInstance().findByPlayerUuid(returnPlayerTime.getId(), player.getUniqueId(), day);
         if (playerSignInOptional.isPresent()) {
             MessageUtil.sendMessage(player, ConfigUtil.SIGN_IN_CONFIG.getString("signedInButton"));
             return;
@@ -129,7 +129,7 @@ public class SignInClickEvent implements IHandyClickEvent {
         ReturnPlayerSignIn playerSignIn = new ReturnPlayerSignIn();
         playerSignIn.setReturnPlayerTimeId(returnPlayerTime.getId());
         playerSignIn.setPlayerName(player.getName());
-        playerSignIn.setPlayerUuid(player.getUniqueId().toString());
+        playerSignIn.setPlayerUuid(player.getUniqueId());
         playerSignIn.setSignInTime(new Date());
         playerSignIn.setDay(day);
         long rst = ReturnPlayerSignInService.getInstance().add(playerSignIn);

@@ -9,6 +9,7 @@ import cn.handyplus.pln.service.ReturnPlayerTimeService;
 import java.time.temporal.ChronoUnit;
 import java.util.Date;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * API
@@ -20,22 +21,22 @@ public class PlayerReturnApi {
     /**
      * 回归天数
      *
-     * @param playerName 玩家
+     * @param playerUuid 玩家uuid
      * @return 天数
      */
-    public static int returnDay(String playerName) {
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(playerName, true);
+    public static int returnDay(UUID playerUuid) {
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(playerUuid, true);
         return returnPlayerTimeOptional.map(returnPlayerTime -> returnDay(returnPlayerTime, ChronoUnit.DAYS)).orElse(0);
     }
 
     /**
      * 回归小时数
      *
-     * @param playerName 玩家
+     * @param playerUuid 玩家uuid
      * @return 小时数
      */
-    public static int returnHour(String playerName) {
-        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerName(playerName, true);
+    public static int returnHour(UUID playerUuid) {
+        Optional<ReturnPlayerTime> returnPlayerTimeOptional = ReturnPlayerTimeService.getInstance().findByPlayerUuid(playerUuid, true);
         return returnPlayerTimeOptional.map(returnPlayerTime -> returnDay(returnPlayerTime, ChronoUnit.HOURS)).orElse(0);
     }
 
@@ -57,32 +58,32 @@ public class PlayerReturnApi {
     /**
      * 是否回归玩家
      *
-     * @param playerName 玩家
+     * @param playerUuid 玩家uuid
      * @return true是
      */
-    public static boolean isReturnPlayer(String playerName) {
-        return ReturnPlayerTimeService.getInstance().findByPlayerName(playerName, true).isPresent();
+    public static boolean isReturnPlayer(UUID playerUuid) {
+        return ReturnPlayerTimeService.getInstance().findByPlayerUuid(playerUuid, true).isPresent();
     }
 
     /**
      * 离开天数
      *
-     * @param playerName 玩家
+     * @param playerUuid 玩家uuid
      * @return 天数
      */
-    public static int leaveDay(String playerName) {
-        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = ReturnPlayerInfoService.getInstance().findByPlayerName(playerName);
+    public static int leaveDay(UUID playerUuid) {
+        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = ReturnPlayerInfoService.getInstance().findByPlayerUuid(playerUuid);
         return returnPlayerInfoOptional.map(returnPlayerInfo -> leaveDay(returnPlayerInfo, ChronoUnit.DAYS)).orElse(0);
     }
 
     /**
      * 离开小时数
      *
-     * @param playerName 玩家
+     * @param playerUuid 玩家uuid
      * @return 小时数
      */
-    public static int leaveHour(String playerName) {
-        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = ReturnPlayerInfoService.getInstance().findByPlayerName(playerName);
+    public static int leaveHour(UUID playerUuid) {
+        Optional<ReturnPlayerInfo> returnPlayerInfoOptional = ReturnPlayerInfoService.getInstance().findByPlayerUuid(playerUuid);
         return returnPlayerInfoOptional.map(returnPlayerInfo -> leaveDay(returnPlayerInfo, ChronoUnit.HOURS)).orElse(0);
     }
 

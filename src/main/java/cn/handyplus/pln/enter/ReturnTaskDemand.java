@@ -34,7 +34,7 @@ public class ReturnTaskDemand {
     @TableField(value = "amount", comment = "数量", notNull = true)
     private Integer amount;
 
-    @TableField(value = "item_stack", comment = "自定义物品", length = 10000, notNull = true)
+    @TableField(value = "item_stack", comment = "自定义物品", length = 20000, notNull = true)
     private String itemStack;
 
 }

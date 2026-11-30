@@ -8,6 +8,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.UUID;
 import java.util.stream.Collectors;
 
 /**
@@ -39,15 +40,15 @@ public class ReturnPlayerSignInService {
     }
 
     /**
-     * 根据 playerName 查询
+     * 根据 playerUuid 查询
      *
      * @param returnPlayerTimeId 回归id
-     * @param playerName         玩家名
+     * @param playerUuid         玩家uuid
      * @return ReturnPlayerSignIn
      */
-    public List<ReturnPlayerSignIn> findByPlayerName(Integer returnPlayerTimeId, String playerName) {
+    public List<ReturnPlayerSignIn> findByPlayerUuid(Integer returnPlayerTimeId, UUID playerUuid) {
         Db<ReturnPlayerSignIn> use = Db.use(ReturnPlayerSignIn.class);
-        use.where().eq(ReturnPlayerSignIn::getPlayerName, playerName)
+        use.where().eq(ReturnPlayerSignIn::getPlayerUuid, playerUuid)
                 .eq(ReturnPlayerSignIn::getReturnPlayerTimeId, returnPlayerTimeId);
         return use.execution().list();
     }
@@ -56,11 +57,11 @@ public class ReturnPlayerSignInService {
      * 查询map
      *
      * @param returnPlayerTimeId 回归id
-     * @param playerName         玩家
+     * @param playerUuid         玩家uuid
      * @return map key day
      */
-    public Map<Integer, ReturnPlayerSignIn> findMapByPlayerName(Integer returnPlayerTimeId, String playerName) {
-        List<ReturnPlayerSignIn> signInList = this.findByPlayerName(returnPlayerTimeId, playerName);
+    public Map<Integer, ReturnPlayerSignIn> findMapByPlayerUuid(Integer returnPlayerTimeId, UUID playerUuid) {
+        List<ReturnPlayerSignIn> signInList = this.findByPlayerUuid(returnPlayerTimeId, playerUuid);
         if (CollUtil.isEmpty(signInList)) {
             return new HashMap<>();
         }
@@ -68,16 +69,16 @@ public class ReturnPlayerSignInService {
     }
 
     /**
-     * 根据 playerName 查询
+     * 根据 playerUuid 查询
      *
      * @param returnPlayerTimeId 回归id
-     * @param playerName         玩家名
+     * @param playerUuid         玩家uuid
      * @param day                天
      * @return ReturnPlayerSignIn
      */
-    public Optional<ReturnPlayerSignIn> findByPlayerName(Integer returnPlayerTimeId, String playerName, Integer day) {
+    public Optional<ReturnPlayerSignIn> findByPlayerUuid(Integer returnPlayerTimeId, UUID playerUuid, Integer day) {
         Db<ReturnPlayerSignIn> use = Db.use(ReturnPlayerSignIn.class);
-        use.where().eq(ReturnPlayerSignIn::getPlayerName, playerName)
+        use.where().eq(ReturnPlayerSignIn::getPlayerUuid, playerUuid)
                 .eq(ReturnPlayerSignIn::getReturnPlayerTimeId, returnPlayerTimeId)
                 .eq(ReturnPlayerSignIn::getDay, day);
         return use.execution().selectOne();

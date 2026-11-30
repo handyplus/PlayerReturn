@@ -6,6 +6,7 @@ import cn.handyplus.pln.enter.ReturnPlayerTime;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 /**
  * 回归玩家
@@ -36,15 +37,15 @@ public class ReturnPlayerTimeService {
     }
 
     /**
-     * 根据 playerName 查询
+     * 根据 playerUuid 查询
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @param status     状态
      * @return 成功
      */
-    public Optional<ReturnPlayerTime> findByPlayerName(String playerName, Boolean status) {
+    public Optional<ReturnPlayerTime> findByPlayerUuid(UUID playerUuid, Boolean status) {
         Db<ReturnPlayerTime> use = Db.use(ReturnPlayerTime.class);
-        use.where().eq(ReturnPlayerTime::getPlayerName, playerName)
+        use.where().eq(ReturnPlayerTime::getPlayerUuid, playerUuid)
                 .eq(ReturnPlayerTime::getStatus, status);
         return use.execution().selectOne();
     }
@@ -76,13 +77,13 @@ public class ReturnPlayerTimeService {
     /**
      * 更新状态
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @param status     状态
      */
-    public void updateStatus(String playerName, Boolean status) {
+    public void updateStatus(UUID playerUuid, Boolean status) {
         Db<ReturnPlayerTime> use = Db.use(ReturnPlayerTime.class);
         use.update().set(ReturnPlayerTime::getStatus, status);
-        use.where().eq(ReturnPlayerTime::getPlayerName, playerName);
+        use.where().eq(ReturnPlayerTime::getPlayerUuid, playerUuid);
         use.execution().update();
     }
 
@@ -123,45 +124,45 @@ public class ReturnPlayerTimeService {
     /**
      * 增加
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @param amount     数量
      * @return true 成功
      * @since 1.0.1
      */
-    public Boolean give(String playerName, Integer amount) {
+    public Boolean give(UUID playerUuid, Integer amount) {
         Db<ReturnPlayerTime> use = Db.use(ReturnPlayerTime.class);
         use.update().add(ReturnPlayerTime::getNumber, ReturnPlayerTime::getNumber, amount);
-        use.where().eq(ReturnPlayerTime::getPlayerName, playerName).eq(ReturnPlayerTime::getStatus, true);
+        use.where().eq(ReturnPlayerTime::getPlayerUuid, playerUuid).eq(ReturnPlayerTime::getStatus, true);
         return use.execution().update() > 0;
     }
 
     /**
      * 设置
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @param amount     数量
      * @return true 成功
      * @since 1.0.1
      */
-    public Boolean set(String playerName, Integer amount) {
+    public Boolean set(UUID playerUuid, Integer amount) {
         Db<ReturnPlayerTime> use = Db.use(ReturnPlayerTime.class);
         use.update().set(ReturnPlayerTime::getNumber, amount);
-        use.where().eq(ReturnPlayerTime::getPlayerName, playerName).eq(ReturnPlayerTime::getStatus, true);
+        use.where().eq(ReturnPlayerTime::getPlayerUuid, playerUuid).eq(ReturnPlayerTime::getStatus, true);
         return use.execution().update() > 0;
     }
 
     /**
      * 减少
      *
-     * @param playerName 玩家名
+     * @param playerUuid 玩家uuid
      * @param amount     数量
      * @return true 成功
      * @since 1.0.1
      */
-    public Boolean take(String playerName, Integer amount) {
+    public Boolean take(UUID playerUuid, Integer amount) {
         Db<ReturnPlayerTime> use = Db.use(ReturnPlayerTime.class);
         use.update().subtract(ReturnPlayerTime::getNumber, ReturnPlayerTime::getNumber, amount);
-        use.where().eq(ReturnPlayerTime::getPlayerName, playerName).eq(ReturnPlayerTime::getStatus, true);
+        use.where().eq(ReturnPlayerTime::getPlayerUuid, playerUuid).eq(ReturnPlayerTime::getStatus, true);
         return use.execution().update() > 0;
     }
 

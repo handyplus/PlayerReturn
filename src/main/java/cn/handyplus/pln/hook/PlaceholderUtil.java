@@ -41,19 +41,19 @@ public class PlaceholderUtil extends PlaceholderExpansion {
         }
         // %playerReturn_leave_hour%
         if ("leave_hour".equals(placeholder)) {
-            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.leaveHour(player.getName())));
+            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.leaveHour(player.getUniqueId())));
         }
         // %playerReturn_leave_day%
         if ("leave_day".equals(placeholder)) {
-            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.leaveDay(player.getName())));
+            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.leaveDay(player.getUniqueId())));
         }
         // %playerReturn_hour%
         if ("hour".equals(placeholder)) {
-            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.returnHour(player.getName())));
+            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.returnHour(player.getUniqueId())));
         }
         // %playerReturn_day%
         if ("day".equals(placeholder)) {
-            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.returnDay(player.getName())));
+            return plugin.getConfig().getString(placeholder, String.valueOf(PlayerReturnApi.returnDay(player.getUniqueId())));
         }
         return null;
     }

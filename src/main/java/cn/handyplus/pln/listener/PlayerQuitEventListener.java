@@ -47,7 +47,7 @@ public class PlayerQuitEventListener implements Listener {
     private void removeCache(Player player) {
         // 重设最后离线时间
         HandySchedulerUtil.runTaskAsynchronously(() -> {
-            ReturnPlayerInfoService.getInstance().updateLastQuitTimeByPlayerName(player.getName(), new Date());
+            ReturnPlayerInfoService.getInstance().updateLastQuitTimeByPlayerUuid(player.getUniqueId(), player.getName(), new Date());
         });
     }
 

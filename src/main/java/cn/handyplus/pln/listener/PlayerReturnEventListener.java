@@ -31,11 +31,11 @@ public class PlayerReturnEventListener implements Listener {
         HandySchedulerUtil.runTaskAsynchronously(() -> {
             Player player = event.getPlayer();
             // 清除之前回归记录
-            ReturnPlayerTimeService.getInstance().updateStatus(player.getName(), false);
+            ReturnPlayerTimeService.getInstance().updateStatus(player.getUniqueId(), false);
             // 添加新回归记录
             ReturnPlayerTime returnPlayerTime = new ReturnPlayerTime();
             returnPlayerTime.setPlayerName(player.getName());
-            returnPlayerTime.setPlayerUuid(player.getUniqueId().toString());
+            returnPlayerTime.setPlayerUuid(player.getUniqueId());
             returnPlayerTime.setReturnTime(new Date());
             returnPlayerTime.setDay(event.getDay());
             returnPlayerTime.setNumber(0);
