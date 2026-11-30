@@ -1,5 +1,6 @@
 package cn.handyplus.pln.command.admin;
 
+import cn.handyplus.lib.command.HandyTab;
 import cn.handyplus.lib.command.IHandyCommandEvent;
 import cn.handyplus.lib.util.AssertUtil;
 import cn.handyplus.lib.util.BaseUtil;
@@ -11,6 +12,7 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * 添加回归商店商品
@@ -54,6 +56,11 @@ public class AddShopCommand implements IHandyCommandEvent {
         returnShop.setItemStack(ItemStackUtil.itemStackSerialize(itemInMainHand));
         int rst = ReturnShopService.getInstance().add(returnShop);
         sender.sendMessage(BaseUtil.getLangMsg(rst > 0 ? "succeedMsg" : "failureMsg"));
+    }
+
+    @Override
+    public void tab(@NotNull HandyTab tab) {
+        tab.nextLang("tabHelp.price").nextLang("tabHelp.limit");
     }
 
 }

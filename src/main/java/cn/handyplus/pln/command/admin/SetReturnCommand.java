@@ -1,5 +1,6 @@
 package cn.handyplus.pln.command.admin;
 
+import cn.handyplus.lib.command.HandyTab;
 import cn.handyplus.lib.command.IHandyCommandEvent;
 import cn.handyplus.lib.constants.BaseConstants;
 import cn.handyplus.lib.util.AssertUtil;
@@ -10,6 +11,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 /**
  * 设置回归
@@ -41,6 +43,11 @@ public class SetReturnCommand implements IHandyCommandEvent {
         int returnDay = BaseConstants.CONFIG.getInt("returnDay");
         Bukkit.getServer().getPluginManager().callEvent(new PlayerReturnEvent(player, returnDay));
         MessageUtil.sendMessage(sender, BaseUtil.getLangMsg("succeedMsg"));
+    }
+
+    @Override
+    public void tab(@NotNull HandyTab tab) {
+        tab.nextNull();
     }
 
 }

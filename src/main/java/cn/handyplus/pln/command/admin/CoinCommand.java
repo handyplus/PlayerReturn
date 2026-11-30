@@ -1,5 +1,6 @@
 package cn.handyplus.pln.command.admin;
 
+import cn.handyplus.lib.command.HandyTab;
 import cn.handyplus.lib.command.IHandyCommandEvent;
 import cn.handyplus.lib.util.AssertUtil;
 import cn.handyplus.lib.util.BaseUtil;
@@ -11,6 +12,7 @@ import org.bukkit.OfflinePlayer;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.UUID;
 
@@ -65,6 +67,13 @@ public class CoinCommand implements IHandyCommandEvent {
                 return;
         }
         MessageUtil.sendMessage(sender, BaseUtil.getLangMsg(rst ? "succeedMsg" : "noReturnMsg"));
+    }
+
+    @Override
+    public void tab(@NotNull HandyTab tab) {
+        tab.next(CommandChildTypeEnum.getChildTypeList("coin"))
+                .nextNull()
+                .nextLang("tabHelp.coinAmount");
     }
 
     /**

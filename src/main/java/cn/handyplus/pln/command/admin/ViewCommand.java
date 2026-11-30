@@ -1,5 +1,6 @@
 package cn.handyplus.pln.command.admin;
 
+import cn.handyplus.lib.command.HandyTab;
 import cn.handyplus.lib.command.IHandyCommandEvent;
 import cn.handyplus.lib.internal.PlayerSchedulerUtil;
 import cn.handyplus.lib.util.AssertUtil;
@@ -10,6 +11,9 @@ import org.bukkit.command.Command;
 import org.bukkit.command.CommandSender;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.Arrays;
 
 /**
  * 管理员进行查看信息
@@ -54,6 +58,11 @@ public class ViewCommand implements IHandyCommandEvent {
             return;
         }
        PlayerSchedulerUtil.openInventory(player, inventory);
+    }
+
+    @Override
+    public void tab(@NotNull HandyTab tab) {
+        tab.next(Arrays.asList("return", "shop"));
     }
 
 }

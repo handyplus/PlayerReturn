@@ -3,6 +3,9 @@ package cn.handyplus.pln.constants;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 
+import java.util.ArrayList;
+import java.util.List;
+
 /**
  * 子命令类型
  *
@@ -42,5 +45,21 @@ public enum CommandChildTypeEnum {
             return commandChildTypeEnum;
         }
         return NOT;
+    }
+
+    /**
+     * 获取指定父命令下的全部子命令
+     *
+     * @param parentType 父类型
+     * @return 子命令集合
+     */
+    public static List<String> getChildTypeList(String parentType) {
+        List<String> childTypes = new ArrayList<>();
+        for (CommandChildTypeEnum commandChildTypeEnum : CommandChildTypeEnum.values()) {
+            if (commandChildTypeEnum.parentType.equalsIgnoreCase(parentType)) {
+                childTypes.add(commandChildTypeEnum.childType);
+            }
+        }
+        return childTypes;
     }
 }
