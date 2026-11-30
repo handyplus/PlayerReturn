@@ -5,6 +5,7 @@ import cn.handyplus.lib.constants.HookPluginEnum;
 import cn.handyplus.lib.util.HookPluginUtil;
 import cn.handyplus.lib.util.MessageUtil;
 import cn.handyplus.pln.hook.PlaceholderUtil;
+import cn.handyplus.pln.listener.AuthMePreLoginEventListener;
 import cn.handyplus.pln.listener.PlayerTaskScheduleEventListener;
 import cn.handyplus.pln.util.ConfigUtil;
 import org.bukkit.ChatColor;
@@ -43,6 +44,9 @@ public class PlayerReturn extends JavaPlugin {
         List<String> classList = new ArrayList<>();
         if (!USE_TASK) {
             classList.add(PlayerTaskScheduleEventListener.class.getName());
+        }
+        if (!USE_AUTH_ME) {
+            classList.add(AuthMePreLoginEventListener.class.getName());
         }
         initApi.initCommand("cn.handyplus.pln.command")
                 .initListener("cn.handyplus.pln.listener", classList)

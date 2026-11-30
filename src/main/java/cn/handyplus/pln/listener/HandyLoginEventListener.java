@@ -73,9 +73,10 @@ public class HandyLoginEventListener implements Listener {
         returnPlayer.setLastJoinTime(new Date());
         returnPlayer.setLastQuitTime(new Date());
         // 如果有authme，兼容历史数据
-        if (PlayerReturn.USE_AUTH_ME) {
-            if (AuthMeApi.getInstance().isRegistered(player.getName())) {
-                Instant lastLoginTime = AuthMeApi.getInstance().getLastLoginTime(player.getName());
+        if (PlayerReturn.USE_AUTH_ME && AuthMeApi.getInstance().isRegistered(player.getName())) {
+            // AuthMe 登录成功后会刷新 lastLogin，此处取登录前缓存的上一次登录时间
+            Instant lastLoginTime = AuthMePreLoginEventListener.takeLastLogin(player.getName());
+            if (lastLoginTime != null) {
                 returnPlayer.setLastQuitTime(Date.from(lastLoginTime));
             }
         }
