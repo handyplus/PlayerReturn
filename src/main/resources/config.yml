@@ -12,3 +12,6 @@ returnDay: 7
 
 # 回归的总天数,到期移除回归身份(不建议修改)
 endDay: 7
+
+# 是否接入 AuthMe 历史登录数据(开启后玩家登录会读取 AuthMe 的上一次登录时间判断是否回归,不开启则只用本插件自己记录的离线时间)
+useAuthMeData: true

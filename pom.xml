@@ -6,7 +6,7 @@
 
     <groupId>cn.handyplus.pln</groupId>
     <artifactId>PlayerReturn</artifactId>
-    <version>2.0.0</version>
+    <version>2.0.1</version>
     <description>一个有点好用的玩家回归插件</description>
 
     <properties>

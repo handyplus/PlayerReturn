@@ -1,6 +1,7 @@
 package cn.handyplus.pln;
 
 import cn.handyplus.lib.InitApi;
+import cn.handyplus.lib.constants.BaseConstants;
 import cn.handyplus.lib.constants.HookPluginEnum;
 import cn.handyplus.lib.util.HookPluginUtil;
 import cn.handyplus.lib.util.MessageUtil;
@@ -24,6 +25,7 @@ public class PlayerReturn extends JavaPlugin {
     public static boolean USE_PAPI;
     public static boolean USE_TASK;
     public static boolean USE_AUTH_ME;
+    public static boolean USE_AUTH_ME_DATA;
 
     @Override
     public void onEnable() {
@@ -40,12 +42,14 @@ public class PlayerReturn extends JavaPlugin {
         USE_TASK = HookPluginUtil.hook(HookPluginEnum.PLAYER_TASK);
         // 加载 authme
         USE_AUTH_ME = HookPluginUtil.hook(HookPluginEnum.AUTH_ME);
+        // 是否接入 authme 历史登录数据
+        USE_AUTH_ME_DATA = USE_AUTH_ME && BaseConstants.CONFIG.getBoolean("useAuthMeData", true);
         // 查询是否开启 plk系统
         List<String> classList = new ArrayList<>();
         if (!USE_TASK) {
             classList.add(PlayerTaskScheduleEventListener.class.getName());
         }
-        if (!USE_AUTH_ME) {
+        if (!USE_AUTH_ME_DATA) {
             classList.add(AuthMePreLoginEventListener.class.getName());
         }
         initApi.initCommand("cn.handyplus.pln.command")

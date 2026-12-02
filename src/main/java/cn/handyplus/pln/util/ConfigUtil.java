@@ -39,6 +39,8 @@ public class ConfigUtil {
         HandyConfigUtil.setPathIsNotContains(BaseConstants.LANG_CONFIG, "amountFailureMsg", "&4数量只能为大于0的数字", null, language);
         HandyConfigUtil.setPathIsNotContains(BaseConstants.LANG_CONFIG, "tabHelp.coinAmount", "请输入金额,必须正整数", null, language);
         HandyConfigUtil.loadLangConfig(false);
+        // 2.0.0
+        HandyConfigUtil.setPathIsNotContains(BaseConstants.CONFIG, "useAuthMeData", true, null, "config.yml");
     }
 
 }
